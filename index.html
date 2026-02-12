@@ -107,7 +107,8 @@
             opacity: 0.75;
         }
 
-        .video-slide img, .video-slide video {
+        .video-slide img,
+        .video-slide video {
             width: 100%;
             height: 100%;
             object-fit: contain;
@@ -470,7 +471,7 @@
                 <video muted playsinline preload="auto">
                     <source src="66.mp4" type="video/mp4">
                 </video>
-                </div>
+            </div>
             <div class="video-slide">
                 <img src="7.jpg" alt="Special moment">
             </div>
@@ -481,7 +482,6 @@
                 <img src="9.jpg" alt="Valentine moment">
             </div>
         </div>
-    </div>
     </div>
     <div class="video-overlay"></div>
     <div class="floating-hearts"></div>
@@ -513,6 +513,10 @@
     </div>
 
     <div class="hearts-burst" id="heartsBurst"></div>
+
+    <audio id="bgMusic" loop>
+        <source src="love.MP3" type="audio/mpeg">
+    </audio>
 
     <div class="signature">Made by NAVNEET</div>
 
@@ -563,54 +567,64 @@
         function startVideoSlideshow() {
             const slides = document.querySelectorAll('.video-slide');
             let currentSlide = 0;
+            let slideTimer;
 
             function switchSlide() {
+                // Clear any existing timer
+                if (slideTimer) clearTimeout(slideTimer);
+
                 // Pause current video if there is one
                 const currentVideo = slides[currentSlide].querySelector('video');
                 if (currentVideo) {
                     currentVideo.pause();
                     currentVideo.currentTime = 0;
                 }
-                
+
                 slides[currentSlide].classList.remove('active');
                 currentSlide = (currentSlide + 1) % slides.length;
-                
+
                 // Play new video if there is one
                 const nextVideo = slides[currentSlide].querySelector('video');
                 if (nextVideo) {
-                    // Special handling for 11.mp4 - trim to exactly 5 seconds
+                    // Special handling for 11.mp4 - trim to exactly 3 seconds
                     const isVideo11 = nextVideo.querySelector('source').src.includes('11.mp4');
-                    
+                    const displayTime = isVideo11 ? 3000 : 5000;
+
                     // Force autoplay with multiple attempts
-                    nextVideo.play().catch(e => {
-                        console.log('Autoplay failed, trying again:', e);
-                        setTimeout(() => nextVideo.play(), 100);
-                    });
-                    
-                    // Set the trim duration
-                    const trimDuration = isVideo11 ? 3000 : 5000; // 3 seconds for 11.mp4, 5 for others
-                    
+                    const playPromise = nextVideo.play();
+                    if (playPromise !== undefined) {
+                        playPromise.catch(e => {
+                            console.log('Autoplay failed:', e);
+                            setTimeout(() => {
+                                nextVideo.play().catch(err => console.log('Retry failed:', err));
+                            }, 100);
+                        });
+                    }
+
                     // Force switch after specified time
-                    setTimeout(() => {
+                    slideTimer = setTimeout(() => {
                         if (nextVideo && !nextVideo.paused) {
                             nextVideo.pause();
                             nextVideo.currentTime = 0;
                             switchSlide();
                         }
-                    }, trimDuration);
-                    
-                    // Also listen for natural end (for videos shorter than trim duration)
-                    nextVideo.addEventListener('ended', () => switchSlide(), { once: true });
+                    }, displayTime);
+
+                    // Also listen for natural end
+                    nextVideo.addEventListener('ended', () => {
+                        if (slideTimer) clearTimeout(slideTimer);
+                        setTimeout(switchSlide, 100);
+                    }, { once: true });
                 } else {
                     // For images, switch after 2 seconds
-                    setTimeout(switchSlide, 2000);
+                    slideTimer = setTimeout(switchSlide, 2000);
                 }
-                
+
                 slides[currentSlide].classList.add('active');
             }
 
-            // Start the slideshow
-            setTimeout(switchSlide, 2000);
+            // Start the slideshow immediately
+            switchSlide();
         }
 
         function moveNoButton() {
@@ -672,7 +686,29 @@
         createFloatingHearts();
         createFloatingRoses();
         createSparkles();
-        startVideoSlideshow();
+
+        // Start slideshow after a short delay
+        setTimeout(startVideoSlideshow, 500);
+
+        // Play background music
+        const bgMusic = document.getElementById('bgMusic');
+        bgMusic.volume = 0.2; // Set volume to 20%
+
+        // Try to play audio immediately
+        const playBgMusic = () => {
+            bgMusic.play().then(() => {
+                console.log('Background music started');
+            }).catch(e => {
+                console.log('Autoplay blocked:', e);
+            });
+        };
+
+        // Try playing immediately
+        playBgMusic();
+
+        // Also try on any user interaction as fallback
+        document.addEventListener('click', playBgMusic, { once: true });
+        document.addEventListener('keydown', playBgMusic, { once: true });
 
         document.getElementById('noBtn').addEventListener('click', function (e) {
             e.preventDefault();
