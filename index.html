@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For ANAHAT 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #000000 0%, #1a0505 50%, #000000 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(139, 0, 0, 0.3);
+            animation: float 6s ease-in-out infinite;
+            font-size: 20px;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background-color: #000000;
+        }
+
+        .video-slideshow {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .video-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .video-slide.active {
+            opacity: 0.75;
+        }
+
+        .video-slide img, .video-slide video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            background-color: #000000;
+        }
+
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #000000 0%, #1a0505 50%, #000000 100%);
+            opacity: 0.2;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #000000 0%, #1a0505 50%, #000000 100%);
+            opacity: 0.7;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .romantic-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(220, 20, 60, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(139, 0, 0, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 23, 68, 0.2) 0%, transparent 70%);
+            animation: romanticPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes romanticPulse {
+
+            0%,
+            100% {
+                opacity: 0.15;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.25;
+                transform: scale(1.05);
+            }
+        }
+
+        .floating-rose {
+            position: fixed;
+            font-size: 40px;
+            opacity: 0.1;
+            animation: floatRose 12s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes floatRose {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.1;
+            }
+
+            90% {
+                opacity: 0.1;
+            }
+
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .sparkle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: #DC143C;
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkle 3s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes sparkle {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #8B0000, #DC143C, #8B0000);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(139, 0, 0, 0.5);
+        }
+
+        @keyframes shimmer {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .message {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        .question {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 3rem;
+            color: #DC143C;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(220, 20, 60, 0.5);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 3rem;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #8B0000, #DC143C);
+            color: white;
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.3);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(139, 0, 0, 0.4);
+            background: linear-gradient(45deg, #A52A2A, #FF1744);
+        }
+
+        .btn-no {
+            background: #2c2c2c;
+            color: #ffffff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s ease;
+        }
+
+        .signature {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-style: italic;
+            z-index: 10;
+        }
+
+        .surprise {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 100;
+            animation: surprisePop 0.6s ease-out;
+        }
+
+        @keyframes surprisePop {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .surprise h2 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            color: #FF1744;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(255, 23, 68, 0.6);
+        }
+
+        .surprise-message {
+            font-size: clamp(1.1rem, 3vw, 1.6rem);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hearts-burst {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        .burst-heart {
+            position: absolute;
+            color: #FF1744;
+            font-size: 30px;
+            animation: burst 2s ease-out forwards;
+        }
+
+        @keyframes burst {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--x), var(--y)) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #DC143C;
+            pointer-events: none;
+            z-index: 98;
+            animation: confettiFall 3s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .buttons {
+                gap: 2rem;
+            }
+
+            .btn {
+                padding: 0.8rem 2rem;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="video-background">
+        <div class="video-slideshow">
+            <div class="video-slide active">
+                <img src="011.jpg" alt="Romantic moment">
+            </div>
+            <div class="video-slide">
+                <img src="10.jpg" alt="Love moment">
+            </div>
+            <div class="video-slide">
+                <video muted playsinline preload="auto">
+                    <source src="11.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="video-slide">
+                <img src="2.jpg" alt="Couple moment">
+            </div>
+            <div class="video-slide">
+                <video muted playsinline preload="auto">
+                    <source src="22.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="video-slide">
+                <img src="3.jpg" alt="Romantic scene">
+            </div>
+            <div class="video-slide">
+                <video muted playsinline preload="auto">
+                    <source src="33.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="video-slide">
+                <img src="4.jpg" alt="Love story">
+            </div>
+            <div class="video-slide">
+                <video muted playsinline preload="auto">
+                    <source src="44.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="video-slide">
+                <img src="5.jpg" alt="Beautiful moment">
+            </div>
+            <div class="video-slide">
+                <video muted playsinline preload="auto">
+                    <source src="55.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="video-slide">
+                <img src="6.jpg" alt="Romantic memory">
+            </div>
+            <div class="video-slide">
+                <video muted playsinline preload="auto">
+                    <source src="66.mp4" type="video/mp4">
+                </video>
+                </div>
+            <div class="video-slide">
+                <img src="7.jpg" alt="Special moment">
+            </div>
+            <div class="video-slide">
+                <img src="8.jpg" alt="Happy couple">
+            </div>
+            <div class="video-slide">
+                <img src="9.jpg" alt="Valentine moment">
+            </div>
+        </div>
+    </div>
+    </div>
+    <div class="video-overlay"></div>
+    <div class="floating-hearts"></div>
+    <div id="floatingRoses"></div>
+    <div id="sparkles"></div>
+
+    <section class="hero">
+        <h1>Dear ANAHAT 💕</h1>
+        <p class="message">
+            In a world full of temporary moments, you're the permanent smile on my face.
+            Your laughter is my favorite sound, and your presence makes every day feel like Valentine's Day.
+        </p>
+        <div class="question">Will you be my Valentine?</div>
+
+        <div class="buttons">
+            <button class="btn btn-yes" onclick="sayYes()">YES</button>
+            <button class="btn btn-no" id="noBtn" onmouseover="moveNoButton()">NO</button>
+        </div>
+    </section>
+
+    <div class="surprise" id="surprise">
+        <h2>💕 YES! 💕</h2>
+        <p class="surprise-message">
+            I knew you'd say yes! You just made me the happiest person alive.
+            This Valentine's Day is going to be magical because I get to spend it with you!
+            <br><br>
+            Get ready for the best date ever! 🌹✨
+        </p>
+    </div>
+
+    <div class="hearts-burst" id="heartsBurst"></div>
+
+    <div class="signature">Made by NAVNEET</div>
+
+    <script>
+        function createFloatingHearts() {
+            const container = document.querySelector('.floating-hearts');
+            const heartSymbols = ['💕', '💖', '💗', '💓', '💝'];
+
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        function createFloatingRoses() {
+            const container = document.getElementById('floatingRoses');
+            const roseSymbols = ['🌹', '🌸', '💐', '🌺'];
+
+            for (let i = 0; i < 8; i++) {
+                const rose = document.createElement('div');
+                rose.className = 'floating-rose';
+                rose.textContent = roseSymbols[Math.floor(Math.random() * roseSymbols.length)];
+                rose.style.left = Math.random() * 100 + '%';
+                rose.style.animationDelay = Math.random() * 12 + 's';
+                rose.style.fontSize = (Math.random() * 30 + 25) + 'px';
+                container.appendChild(rose);
+            }
+        }
+
+        function createSparkles() {
+            const container = document.getElementById('sparkles');
+
+            for (let i = 0; i < 30; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(sparkle);
+            }
+        }
+
+        function startVideoSlideshow() {
+            const slides = document.querySelectorAll('.video-slide');
+            let currentSlide = 0;
+
+            function switchSlide() {
+                // Pause current video if there is one
+                const currentVideo = slides[currentSlide].querySelector('video');
+                if (currentVideo) {
+                    currentVideo.pause();
+                    currentVideo.currentTime = 0;
+                }
+                
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                
+                // Play new video if there is one
+                const nextVideo = slides[currentSlide].querySelector('video');
+                if (nextVideo) {
+                    // Special handling for 11.mp4 - trim to exactly 5 seconds
+                    const isVideo11 = nextVideo.querySelector('source').src.includes('11.mp4');
+                    
+                    // Force autoplay with multiple attempts
+                    nextVideo.play().catch(e => {
+                        console.log('Autoplay failed, trying again:', e);
+                        setTimeout(() => nextVideo.play(), 100);
+                    });
+                    
+                    // Set the trim duration
+                    const trimDuration = isVideo11 ? 3000 : 5000; // 3 seconds for 11.mp4, 5 for others
+                    
+                    // Force switch after specified time
+                    setTimeout(() => {
+                        if (nextVideo && !nextVideo.paused) {
+                            nextVideo.pause();
+                            nextVideo.currentTime = 0;
+                            switchSlide();
+                        }
+                    }, trimDuration);
+                    
+                    // Also listen for natural end (for videos shorter than trim duration)
+                    nextVideo.addEventListener('ended', () => switchSlide(), { once: true });
+                } else {
+                    // For images, switch after 2 seconds
+                    setTimeout(switchSlide, 2000);
+                }
+                
+                slides[currentSlide].classList.add('active');
+            }
+
+            // Start the slideshow
+            setTimeout(switchSlide, 2000);
+        }
+
+        function moveNoButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 200);
+            const y = Math.random() * (window.innerHeight - 100);
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            noBtn.style.zIndex = '1000';
+        }
+
+        function createHeartBurst() {
+            const container = document.getElementById('heartsBurst');
+            const heartSymbols = ['💕', '💖', '💗', '💓', '💝', '❤️', '🌹'];
+
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'burst-heart';
+                    heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                    heart.style.left = '50%';
+                    heart.style.top = '50%';
+                    heart.style.setProperty('--x', (Math.random() - 0.5) * 800 + 'px');
+                    heart.style.setProperty('--y', (Math.random() - 0.5) * 800 + 'px');
+                    container.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 2000);
+                }, i * 50);
+            }
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = ['#8B0000', '#DC143C', '#FF1744', '#8B0000', '#A52A2A'][Math.floor(Math.random() * 5)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        function sayYes() {
+            document.querySelector('.hero').style.display = 'none';
+            document.getElementById('surprise').style.display = 'block';
+
+            createHeartBurst();
+            createConfetti();
+
+            document.body.style.background = 'linear-gradient(135deg, #8B0000 0%, #DC143C 50%, #8B0000 100%)';
+        }
+
+        createFloatingHearts();
+        createFloatingRoses();
+        createSparkles();
+        startVideoSlideshow();
+
+        document.getElementById('noBtn').addEventListener('click', function (e) {
+            e.preventDefault();
+            moveNoButton();
+        });
+    </script>
+</body>
+
+</html>
